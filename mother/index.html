@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>送给妈妈的礼物 🎁</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background-color: #ffdae3;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+        }
+
+        /* 初始页面样式 */
+        .gift-container { text-align: center; cursor: pointer; }
+        .cover-img {
+            width: 240px; height: 240px;
+            object-fit: cover; border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 弹出层样式：确保照片和文字都在视野内 */
+        #overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000; /* 黑色背景更有大片感，且能突出照片 */
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 100;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .user-photo {
+            max-width: 100%;
+            max-height: 80vh; /* 照片最高占屏幕80%，给文字留位置 */
+            object-fit: contain; /* 确保图片完整显示不被裁剪 */
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .text-box {
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 107, 141, 0.9); /* 粉色半透明背景 */
+            color: white;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .blessing {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .sub-text {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-container" onclick="openCard()">
+        <img src="cover.jpg" class="cover-img">
+        <p style="color: #ff6b8d; font-weight: bold; margin-top: 20px; font-size: 1.2rem;">妈妈，请点开惊喜 👆</p>
+    </div>
+
+    <div id="overlay">
+        <div class="photo-wrapper">
+            <img src="2f174bdb870753bd9abce94e86d33bdb.jpg" class="user-photo">
+            
+            <div class="text-box">
+                <p class="blessing">妈妈节快乐！</p>
+                <p class="sub-text">—— 永远爱您的宝贝 ——</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('overlay').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
